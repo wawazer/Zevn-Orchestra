@@ -182,10 +182,9 @@ internal sealed class LiveLogsPage : PageBase
     private void AddRuns(string text, string? color, string q)
     {
         if (text.Length == 0) return;
-        var fg = color == null ? null : Theme.Brush(color);
         if (q.Length == 0)
         {
-            _log.Inlines.Add(new Run { Text = text, Foreground = fg });
+            _log.Inlines.Add(Tinted(text, color));
             return;
         }
         var at = 0;
@@ -193,7 +192,7 @@ internal sealed class LiveLogsPage : PageBase
         {
             var hit = text.IndexOf(q, at, StringComparison.OrdinalIgnoreCase);
             if (hit < 0) break;
-            if (hit > at) _log.Inlines.Add(new Run { Text = text[at..hit], Foreground = fg });
+            if (hit > at) _log.Inlines.Add(Tinted(text[at..hit], color));
             _log.Inlines.Add(new Run
             {
                 Text = text.Substring(hit, q.Length),
@@ -202,8 +201,15 @@ internal sealed class LiveLogsPage : PageBase
             });
             at = hit + q.Length;
         }
-        if (at < text.Length) _log.Inlines.Add(new Run { Text = text[at..], Foreground = fg });
+        if (at < text.Length) _log.Inlines.Add(Tinted(text[at..], color));
     }
+
+    /// <summary>
+    /// Teks dengan warna ANSI; tanpa warna, Run dibiarkan tanpa Foreground supaya
+    /// mewarisi warna panel (Foreground null jatuh ke hitam dan tak terlihat di tema gelap).
+    /// </summary>
+    private static Run Tinted(string text, string? color) =>
+        color == null ? new Run { Text = text } : new Run { Text = text, Foreground = Theme.Brush(color) };
 
     private void ShowMatches(int count, bool visible)
     {
