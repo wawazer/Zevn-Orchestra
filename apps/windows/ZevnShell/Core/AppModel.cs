@@ -277,6 +277,18 @@ internal sealed class AppModel
             Settings.Set(EnvModel.PathKey(p.Id), envPath);
             Navigate(Section.Env);
         }
+        // ZEVN_DEMO_LOG=1 : panel Live Logs berisi contoh ANSI, tanpa koneksi SSH
+        if (Environment.GetEnvironmentVariable("ZEVN_DEMO_LOG") == "1")
+        {
+            var host = test ?? Hosts.FirstOrDefault();
+            var p = Projects.FirstOrDefault(x => x.Name == "demo-log") ?? _vault!.UpsertProject(new Project(
+                "", "demo-log", "#38BDF8", host == null ? [] : [host.Id], null, false,
+                "/srv/toko", host?.Id, "", "", "", host?.Id, "journalctl -u toko -f -n 200 --no-pager", 0, false));
+            Reload();
+            SetActiveProject(p.Id, false);
+            LiveLogs.FillDemo();
+            Navigate(Section.LiveLogs);
+        }
         if (Environment.GetEnvironmentVariable("ZEVN_DEMO_LIGHT") == "1") SetAppearance("light");
         if (Environment.GetEnvironmentVariable("ZEVN_DEMO_EDIT") is "1" or "test") Edit(Environment.GetEnvironmentVariable("ZEVN_DEMO_EDIT") == "test" ? test : Hosts.FirstOrDefault());
         if (Environment.GetEnvironmentVariable("ZEVN_DEMO_SFTP") == "1" && test != null) _ = OpenSftp(test);
