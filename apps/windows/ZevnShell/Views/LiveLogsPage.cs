@@ -30,13 +30,17 @@ internal sealed class LiveLogsPage : PageBase
     private readonly Border _statusHost = new() { VerticalAlignment = VerticalAlignment.Center };
     private readonly Border _matchHost = new() { VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed };
     private readonly ToggleSwitch _follow = new() { IsOn = true, OnContent = "", OffContent = "", MinWidth = 0 };
+    private readonly StackPanel _levelHost = new() { Orientation = Orientation.Horizontal, Spacing = 8, Width = 210 };
     private readonly Button _start;
     private readonly Button _stop;
+    private readonly Button _jump;
     private readonly StackPanel _body;
     private readonly UIElement _empty;
     private string _filter = "";
+    private string _level = "";
     private string? _shownText;
     private string _shownFilter = "\0";
+    private string _shownLevel = "\0";
     private string _matchText = "";
     private string? _shownProjectId;
     private bool _hooked;
@@ -49,6 +53,9 @@ internal sealed class LiveLogsPage : PageBase
         var clear = Ui.Secondary("Bersihkan", G.Delete, () => L.Clear());
         var export = Ui.Secondary("Ekspor", G.Export, () => _ = Export());
         ToolTipService.SetToolTip(export, "Simpan seluruh isi buffer ke berkas (tanpa kode warna)");
+        _jump = Ui.Secondary("Ke akhir", G.ChevronDown, ScrollToEnd);
+        _jump.Visibility = Visibility.Collapsed;
+        ToolTipService.SetToolTip(_jump, "Lompat ke baris terbaru dan lanjutkan gulir otomatis");
 
         _search.HorizontalAlignment = HorizontalAlignment.Right;
         _search.VerticalAlignment = VerticalAlignment.Center;
@@ -71,6 +78,7 @@ internal sealed class LiveLogsPage : PageBase
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
+        _logScroll.ViewChanged += (_, _) => UpdateJump();
 
         var header = Ui.Header("Live Logs",
             "Ikuti log service di server untuk project aktif — journalctl, docker logs, atau tail -F.",
@@ -87,9 +95,11 @@ internal sealed class LiveLogsPage : PageBase
             quick,
             Ui.Secondary("Perintah dijalankan di server dengan akun host ini. Host dan perintah disimpan di project, jadi ikut tersinkron ke perangkat lain.", 11.5, true)), 14);
 
-        var logHead = Ui.Columns("Auto,Auto,*,Auto,Auto", 10,
-            Ui.Caps("Keluaran"), _matchHost, _search,
+        var logHead = Ui.Columns("Auto,Auto,*,Auto,Auto,Auto,Auto", 10,
+            Ui.Caps("Keluaran"), _levelHost, _matchHost, _search, _jump,
             Ui.Text("Ikuti", 11.5, fg: Theme.Text2), _follow);
+        _matchHost.HorizontalAlignment = HorizontalAlignment.Left;
+        BuildLevel();
         var logCard = Ui.Card(Ui.Col(8, logHead, Ui.Divider(), _logScroll), 12);
 
         _body = Ui.Col(18, header, target, logCard);
@@ -131,13 +141,16 @@ internal sealed class LiveLogsPage : PageBase
 
         var lines = L.Lines;
         var text = string.Join('\n', lines);
-        if (text != _shownText || _filter != _shownFilter)
+        if (text != _shownText || _filter != _shownFilter || _level != _shownLevel)
         {
+            // Posisi dibaca sebelum isi baru masuk: gulir otomatis hanya berlanjut
+            // bila pengguna memang sedang di dasar, bukan sedang membaca ke atas.
+            var atBottom = AtBottom();
             _shownText = text;
             _shownFilter = _filter;
+            _shownLevel = _level;
             Paint(lines, text);
-            if (_follow.IsOn && text.Length > 0)
-                _logScroll.ChangeView(null, double.MaxValue, null, true);
+            if (_follow.IsOn && atBottom && text.Length > 0) ScrollToEnd();
         }
     }
 
@@ -147,7 +160,9 @@ internal sealed class LiveLogsPage : PageBase
     /// </summary>
     private void Paint(string[] lines, string text)
     {
-        if (_filter.Length == 0 && !lines.Any(l => l.Contains('\u001b')))
+        var q = _filter;
+        var level = _level;
+        if (q.Length == 0 && level.Length == 0 && !lines.Any(l => l.Contains('\u001b')))
         {
             _log.Text = lines.Length == 0 ? "Menunggu keluaran…" : text;
             _log.Foreground = lines.Length == 0 ? Theme.Text3 : Theme.Text;
@@ -157,25 +172,32 @@ internal sealed class LiveLogsPage : PageBase
 
         _log.Inlines.Clear();
         _log.Foreground = Theme.Text;
-        var q = _filter;
         var shown = 0;
         foreach (var raw in lines)
         {
-            if (q.Length > 0 && raw.IndexOf(q, StringComparison.OrdinalIgnoreCase) < 0) continue;
+            // Parse sekali per baris: potongan dipakai untuk warna, teks gabungannya
+            // untuk filter tingkat dan pencarian.
+            var segs = AnsiLog.Segments(raw).ToList();
+            var plain = string.Concat(segs.Select(s => s.Text));
+            if (level.Length > 0 && !LogFilter.HasLevel(plain, level)) continue;
+            if (q.Length > 0 && plain.IndexOf(q, StringComparison.OrdinalIgnoreCase) < 0) continue;
             if (shown > 0) _log.Inlines.Add(new Run { Text = "\n" });
             shown++;
-            foreach (var (part, color) in AnsiLog.Segments(raw))
+            foreach (var (part, color) in segs)
                 AddRuns(part, color, q);
         }
         if (shown == 0)
         {
-            _log.Inlines.Add(new Run
-            {
-                Text = lines.Length == 0 ? "Menunggu keluaran…" : $"Tidak ada baris yang cocok dengan “{q}”",
-                Foreground = Theme.Text3
-            });
+            var message = lines.Length == 0
+                ? "Menunggu keluaran…"
+                : q.Length > 0
+                    ? (level.Length > 0
+                        ? $"Tidak ada baris {level} yang cocok dengan “{q}”"
+                        : $"Tidak ada baris yang cocok dengan “{q}”")
+                    : $"Tidak ada baris {level}";
+            _log.Inlines.Add(new Run { Text = message, Foreground = Theme.Text3 });
         }
-        ShowMatches(shown, q.Length > 0);
+        ShowMatches(shown, q.Length > 0 || level.Length > 0);
     }
 
     /// <summary>Satu potongan teks; bagian yang cocok dengan pencarian diberi aksen.</summary>
@@ -304,6 +326,33 @@ internal sealed class LiveLogsPage : PageBase
 
     private async Task Stop() => await L.StopAsync();
 
+    /// <summary>Segmen tingkat log; klik ulang segmen aktif tidak mengubah apa pun.</summary>
+    private void BuildLevel()
+    {
+        _levelHost.Children.Clear();
+        _levelHost.Children.Add(Ui.Segmented(["Semua", "ERROR", "WARN"],
+            _level == "ERROR" ? 1 : _level == "WARN" ? 2 : 0,
+            i =>
+            {
+                var next = i switch { 1 => "ERROR", 2 => "WARN", _ => "" };
+                if (next == _level) return;
+                _level = next;
+                BuildLevel();
+                Render();
+            }));
+    }
+
+    private bool AtBottom() =>
+        _logScroll.ScrollableHeight <= 0 ||
+        _logScroll.VerticalOffset >= _logScroll.ScrollableHeight - 4;
+
+    private void ScrollToEnd() => _logScroll.ChangeView(null, double.MaxValue, null, true);
+
+    /// <summary>Tombol "Ke akhir" hanya muncul saat tampilan tidak berada di dasar.</summary>
+    private void UpdateJump() =>
+        _jump.Visibility = AtBottom() ? Visibility.Collapsed : Visibility.Visible;
+
+
     private Button Preset(string label, string command)
     {
         var b = Ui.Secondary(label, null, () => _command.Text = command);
@@ -319,123 +368,4 @@ internal sealed class LiveLogsPage : PageBase
     }
 
     private void OnLog() => Render();
-}
-
-/// <summary>
-/// Parser kode escape ANSI pada keluaran log: memecah satu baris menjadi potongan
-/// berwarna dan membuang kode kontrol lain (gerak kursor, judul jendela) supaya yang
-/// terlihat hanya teksnya. Palet 16 warna mengikuti tema terminal yang aktif.
-/// </summary>
-internal static class AnsiLog
-{
-    private static readonly string[] Palette = TerminalThemes.Get(null).Ansi;
-
-    /// <summary>Potongan teks beserta warna hex-nya (`null` = warna bawaan log).</summary>
-    public static IEnumerable<(string Text, string? Color)> Segments(string line)
-    {
-        var parts = new List<(string, string?)>();
-        var sb = new StringBuilder();
-        string? color = null;
-        var i = 0;
-
-        void Flush()
-        {
-            if (sb.Length == 0) return;
-            parts.Add((sb.ToString(), color));
-            sb.Clear();
-        }
-
-        while (i < line.Length)
-        {
-            if (line[i] != '\u001b')
-            {
-                sb.Append(line[i]);
-                i++;
-                continue;
-            }
-
-            // ESC [ … huruf: urutan kontrol CSI. Hanya `m` (SGR/warna) yang dipakai.
-            if (i + 1 < line.Length && line[i + 1] == '[')
-            {
-                var j = i + 2;
-                while (j < line.Length && !char.IsLetter(line[j])) j++;
-                if (j >= line.Length) break;
-                if (line[j] == 'm')
-                {
-                    Flush();
-                    color = Sgr(line[(i + 2)..j], color);
-                }
-                i = j + 1;
-                continue;
-            }
-
-            // ESC ] … BEL / ESC \ : judul jendela dan sejenisnya — dibuang.
-            if (i + 1 < line.Length && line[i + 1] == ']')
-            {
-                var j = i + 2;
-                while (j < line.Length && line[j] != '\a' && !(line[j] == '\u001b' && j + 1 < line.Length && line[j + 1] == '\\')) j++;
-                i = j;
-                if (i < line.Length && line[i] == '\a') i++;
-                else if (i + 1 < line.Length) i += 2;
-                else i = line.Length;
-                continue;
-            }
-
-            // Escape lain (dua karakter): dibuang.
-            i += Math.Min(2, line.Length - i);
-        }
-
-        Flush();
-        return parts;
-    }
-
-    /// <summary>Teks tanpa kode escape/warna, untuk ekspor dan pencarian.</summary>
-    public static string Plain(string text) =>
-        string.Join('\n', text.Split('\n').Select(l => string.Concat(Segments(l).Select(s => s.Text))));
-
-    private static string? Sgr(string args, string? current)
-    {
-        var codes = args.Length == 0 ? ["0"] : args.Split(';');
-        for (var k = 0; k < codes.Length; k++)
-        {
-            if (!int.TryParse(codes[k], out var n)) continue;
-            switch (n)
-            {
-                case 0 or 39:
-                    current = null;
-                    break;
-                case >= 30 and <= 37:
-                    current = Palette[n - 30];
-                    break;
-                case >= 90 and <= 97:
-                    current = Palette[n - 90 + 8];
-                    break;
-                case 38 when k + 2 < codes.Length && codes[k + 1] == "5" && int.TryParse(codes[k + 2], out var idx):
-                    current = Cube(idx);
-                    k += 2;
-                    break;
-                case 38 when k + 4 < codes.Length && codes[k + 1] == "2"
-                    && byte.TryParse(codes[k + 2], out var r) && byte.TryParse(codes[k + 3], out var g) && byte.TryParse(codes[k + 4], out var b):
-                    current = $"#{r:X2}{g:X2}{b:X2}";
-                    k += 4;
-                    break;
-            }
-        }
-        return current;
-    }
-
-    /// <summary>Warna ANSI 256: 0–15 palet, 16–231 kubus 6×6×6, 232–255 abu-abu.</summary>
-    private static string Cube(int n)
-    {
-        n = Math.Clamp(n, 0, 255);
-        if (n < 16) return Palette[n];
-        if (n >= 232)
-        {
-            var v = 8 + (n - 232) * 10;
-            return $"#{v:X2}{v:X2}{v:X2}";
-        }
-        n -= 16;
-        static int Level(int v) => v == 0 ? 0 : 55 + v * 40;
-        return $"#{Level(n / 36):X2}{Level(n / 6 % 6):X2}{Level(n % 6):X2}";
-    }
 }
