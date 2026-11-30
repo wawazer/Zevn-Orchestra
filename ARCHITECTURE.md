@@ -50,6 +50,8 @@ apps/windows/ZevnShell/   aplikasi WinUI 3 (.NET 9)
   Core/DbWorkspace.cs     state penjelajah database
   Core/ServerStats.cs     polling ServerMonitor
   Core/Ui.cs, Theme.cs    helper layout & warna
+  Core/AnsiLog.cs         parser kode warna ANSI untuk panel Live Logs
+  Core/LogFilter.cs       penyaring tingkat log (ERROR/WARN)
   Core/Generated/         binding C# hasil UniFFI (gitignored, wajib digenerate)
   Native/x64, arm64/      zevn_core.dll hasil build (gitignored)
   Terminal/               sesi terminal, ConPTY, xterm.js, TunnelManager
@@ -360,8 +362,12 @@ Field baru otomatis ikut sync karena seluruh `VaultData` diserialisasi.
   exit status, `stop`, dan koneksi dipakai ulang), tetapi belum diuji ke sshd/OpenSSH nyata.
   Halaman ini menampilkan warna ANSI dari keluaran server (kode escape lain dibuang,
   16 warna pertama mengikuti palet tema terminal), pencarian menyaring baris tanpa
-  membuang buffer (cocok tidak peka huruf besar/kecil, ditandai dengan aksen), dan
+  membuang buffer (cocok tidak peka huruf besar/kecil, ditandai dengan aksen), filter
+  tingkat **Semua/ERROR/WARN** (batas kata, dibaca dari teks tanpa kode warna), dan
   tombol Ekspor menyimpan seluruh buffer ke berkas `.log`/`.txt` tanpa kode warna.
+  Auto-scroll berhenti saat pengguna menggulir ke atas dan tombol **Ke akhir**
+  mengembalikannya ke dasar. Parser `AnsiLog` dan `LogFilter` berada di `Core/`
+  supaya bisa dites lewat harness `scripts/ansi-log-test` tanpa WinUI.
 - **Tunnel per project** baru sebatas auto-start; belum ada preset atau status detail
   (port, lokal/remote, proses mati karena apa).
 - **Deploy** belum menyimpan riwayat lokal, belum mendukung rsync/delta, dan belum

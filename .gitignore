@@ -28,6 +28,13 @@ apps/windows/**/obj/
 apps/windows/publish/
 dist/
 
+# Harness tes .NET (scripts/ansi-log-test)
+scripts/**/bin/
+scripts/**/obj/
+
+# Index CodeGraph lokal
+.codegraph/
+
 .build-check/
 .screenshots/
 HANDOFF_PROMPT.md
