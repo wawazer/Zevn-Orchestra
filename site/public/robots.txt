@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shell.zevn.web.id/sitemap.xml
