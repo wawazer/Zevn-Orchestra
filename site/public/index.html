@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1120" />
+    <title>Zevn Shell — SSH, SFTP, database, dan deploy dalam satu jendela</title>
+    <meta
+      name="description"
+      content="Zevn Shell adalah aplikasi Windows untuk mengurus server: sesi SSH, pemindahan berkas, database, deploy satu klik, Live Logs, dan Monitoring. Vault terenkripsi lokal, tanpa telemetri. Gratis dan open source."
+    />
+    <link rel="canonical" href="https://shell.zevn.web.id/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zevn Shell" />
+    <meta property="og:title" content="Zevn Shell — satu jendela untuk semua server" />
+    <meta
+      property="og:description"
+      content="SSH, SFTP, database, deploy, dan log server dalam aplikasi Windows asli. Terenkripsi lokal, tanpa telemetri."
+    />
+    <meta property="og:url" content="https://shell.zevn.web.id/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#unduh">Lompat ke unduhan</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Zevn Shell">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7l5 5-5 5" />
+              <path d="M13 17h6" />
+            </svg>
+          </span>
+          <span class="brand-name">Zevn Shell</span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="#fitur">Fitur</a>
+          <a href="#keamanan">Keamanan</a>
+          <a href="#unduh">Unduh</a>
+          <a class="nav-ext" href="https://github.com/wawazer/Zevn-Orchestra" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
+          </a>
+        </nav>
+        <a class="btn btn-small" href="#unduh">Unduh</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            Windows 10/11 · x64 &amp; ARM64 · versi 0.1.2
+          </p>
+          <h1>Satu jendela untuk semua server Anda.</h1>
+          <p class="lede">
+            Zevn Shell menggabungkan sesi SSH, pemindahan berkas, penjelajah
+            database, deploy satu klik, dan log server ke dalam satu aplikasi
+            Windows asli. Semua data tinggal di komputer Anda.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/wawazer/Zevn-Orchestra/releases/download/Release/Zevn-Shell-0.1.2-Windows-x64-Setup.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+              Unduh untuk x64
+            </a>
+            <a class="btn btn-ghost" href="#unduh">Pilihan lain</a>
+          </div>
+          <ul class="hero-meta">
+            <li>Gratis dan open source (MIT)</li>
+            <li>Tanpa akun</li>
+            <li>Tanpa telemetri</li>
+          </ul>
+        </div>
+
+        <figure class="mock" aria-label="Gambaran antarmuka Zevn Shell">
+          <div class="mock-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mock-title">Zevn Shell</span>
+            <span class="vault">Vault terbuka</span>
+          </div>
+          <div class="mock-tabs" aria-hidden="true">
+            <span class="tab active">prod-web-01</span>
+            <span class="tab">db-primary</span>
+            <span class="tab">billing</span>
+            <span class="tab add">+</span>
+          </div>
+          <div class="mock-body">
+            <div class="term" aria-hidden="true">
+              <p><span class="prompt">wawazer@dev</span> <span class="sep">~$</span> ssh prod-web-01</p>
+              <p class="dim">Terhubung ke prod-web-01:22 · ed25519 · 38 ms</p>
+              <p class="dim">Ubuntu 24.04.1 LTS · sisa disk 61%</p>
+              <p><span class="prompt">prod-web-01</span> <span class="sep">~$</span> zevn deploy billing</p>
+              <p class="ok">✓ 1.284 berkas → releases/2026-12-11-0914</p>
+              <p class="ok">✓ symlink current dipindahkan</p>
+              <p class="ok">✓ restart billing.service</p>
+              <p class="ok">✓ health check 200 dalam 412 ms</p>
+              <p class="dim">selesai dalam 18,4 s</p>
+              <p><span class="prompt">prod-web-01</span> <span class="sep">~$</span> <span class="caret"></span></p>
+            </div>
+            <aside class="mock-side" aria-hidden="true">
+              <div class="side-card">
+                <span class="side-label">CPU</span>
+                <span class="side-value">18%</span>
+                <div class="bar"><i style="width: 18%"></i></div>
+              </div>
+              <div class="side-card">
+                <span class="side-label">RAM</span>
+                <span class="side-value">1,9 / 4 GB</span>
+                <div class="bar"><i style="width: 48%"></i></div>
+              </div>
+              <div class="side-card">
+                <span class="side-label">Disk</span>
+                <span class="side-value">39%</span>
+                <div class="bar"><i style="width: 39%"></i></div>
+              </div>
+            </aside>
+          </div>
+          <figcaption>Gambaran antarmuka, bukan tangkapan layar asli.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section wrap" id="fitur">
+        <div class="section-head">
+          <h2>Satu alat untuk pekerjaan harian</h2>
+          <p>
+            Tidak perlu berpindah antara terminal, klien SFTP, dan panel
+            database. Semua ada di jendela yang sama.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3" /><path d="M13 15h4" /></svg>
+            </span>
+            <h3>Terminal SSH asli</h3>
+            <p>
+              Keyboard tersambung langsung ke shell server lewat ConPTY. Beberapa
+              host terbuka bersamaan di tab masing-masing, lengkap dengan jump
+              host, proxy SOCKS5/HTTP, dan penerusan agen.
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" /></svg>
+            </span>
+            <h3>SFTP dua panel</h3>
+            <p>
+              Komputer di satu sisi, server di sisi lain. Unggah dan unduh
+              dengan bilah kemajuan serta taksiran kecepatan. Folder, izin file,
+              dan nama berkas diatur dari sini juga.
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>
+            </span>
+            <h3>Penjelajah database</h3>
+            <p>
+              Delapan mesin: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite,
+              Redis, MongoDB, dan ClickHouse. Buka isi tabel, saring kolom,
+              jalankan SQL, lalu ekspor ke CSV.
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.2-2 4-2 4s2.8-.5 4-2c.7-.9.7-2.1-.1-2.9-.8-.8-1.5-.6-1.9.9z" /><path d="M12 15l-3-3a12 12 0 016-8c2-1 5-1 5-1s0 3-1 5a12 12 0 01-8 6z" /><circle cx="15" cy="9" r="1.2" /></svg>
+            </span>
+            <h3>Deploy satu klik</h3>
+            <p>
+              Folder lokal diunggah ke <code>releases/&lt;waktu&gt;</code>, symlink
+              <code>current</code> dipindahkan, service di-restart, lalu health
+              check dijalankan. Bila gagal, rilis sebelumnya dipulihkan.
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 3 12 2-6h7" /></svg>
+            </span>
+            <h3>Live Logs dan Monitoring</h3>
+            <p>
+              Ikuti keluaran service lewat <code>journalctl</code>,
+              <code>docker logs</code>, atau <code>tail -F</code>. Warna ANSI
+              ikut tampil, baris bisa disaring, dan isi buffer diekspor. Kartu
+              Monitoring menyampel semua host project tiap 3 detik.
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 018 0v3" /><path d="M12 14v2" /></svg>
+            </span>
+            <h3>Vault terenkripsi</h3>
+            <p>
+              Password, kunci, dan catatan disandikan dengan Argon2id dan
+              XChaCha20-Poly1305. Vault bisa dibuka dengan Windows Hello dan
+              terkunci sendiri saat ditinggal.
+            </p>
+          </article>
+        </div>
+
+        <ul class="chips" aria-label="Perkakas lain">
+          <li>Port forwarding local, remote, SOCKS</li>
+          <li>Editor <code>.env</code> dengan backup</li>
+          <li>Snippets perintah</li>
+          <li>Known hosts dan fingerprint</li>
+          <li>Project dan Overview</li>
+          <li>Tab terminal lokal PowerShell, CMD, WSL</li>
+        </ul>
+      </section>
+
+      <section class="section wrap" id="keamanan">
+        <div class="panel">
+          <div class="panel-copy">
+            <h2>Data Anda tetap milik Anda</h2>
+            <p>
+              Master password tidak ditulis ke disk dan tidak dikirim ke mana
+              pun. Tidak ada server pembuat aplikasi yang menyimpan data
+              pengguna, dan tidak ada telemetri.
+            </p>
+            <p>
+              Bila sinkronisasi diaktifkan, isi vault disimpan sebagai ciphertext
+              di folder tersembunyi Google Drive milik Anda sendiri.
+            </p>
+          </div>
+          <ul class="checks">
+            <li>Argon2id untuk kunci, XChaCha20-Poly1305 untuk isi vault</li>
+            <li>Windows Hello dan kunci otomatis saat tidak dipakai</li>
+            <li>Fingerprint host yang berubah ditolak</li>
+            <li>Tanpa akun dan tanpa pelacakan</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section wrap" id="unduh">
+        <div class="section-head">
+          <h2>Unduh Zevn Shell 0.1.2</h2>
+          <p>
+            Pemasangan berjalan per pengguna dan tidak perlu hak administrator.
+            Butuh Windows 10 atau 11.
+          </p>
+        </div>
+        <div class="downloads">
+          <article class="download">
+            <h3>Windows x64</h3>
+            <p class="arch">Intel dan AMD · ukuran ± 54 MB</p>
+            <a class="btn btn-primary" href="https://github.com/wawazer/Zevn-Orchestra/releases/download/Release/Zevn-Shell-0.1.2-Windows-x64-Setup.exe">
+              Unduh installer x64
+            </a>
+          </article>
+          <article class="download">
+            <h3>Windows ARM64</h3>
+            <p class="arch">Snapdragon dan ARM · ukuran ± 51 MB</p>
+            <a class="btn btn-primary" href="https://github.com/wawazer/Zevn-Orchestra/releases/download/Release/Zevn-Shell-0.1.2-Windows-arm64-Setup.exe">
+              Unduh installer ARM64
+            </a>
+          </article>
+        </div>
+        <div class="notes">
+          <p>
+            <strong>SmartScreen.</strong> Bila muncul peringatan, pilih
+            <em>More info</em> lalu <em>Run anyway</em>. Installer belum
+            ditandatangani.
+          </p>
+          <p>
+            <strong>Lokasi.</strong> Aplikasi dipasang di
+            <code>%LOCALAPPDATA%\Programs\Zevn Shell</code>. Vault dan pengaturan
+            ada di <code>%APPDATA%\Zevn Shell</code> dan tidak dihapus saat
+            aplikasi dicopot.
+          </p>
+          <p>
+            <strong>Kode sumber.</strong> Seluruh kode ada di
+            <a href="https://github.com/wawazer/Zevn-Orchestra" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            Catatan rilis ada di
+            <a href="https://github.com/wawazer/Zevn-Orchestra/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© 2026 Wawazer · MIT License</p>
+        <nav aria-label="Tautan lain">
+          <a href="https://zevn.web.id" target="_blank" rel="noopener noreferrer">zevn.web.id</a>
+          <a href="https://tools.zevn.web.id" target="_blank" rel="noopener noreferrer">tools</a>
+          <a href="https://github.com/wawazer/Zevn-Orchestra" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
