@@ -8,7 +8,7 @@ Tersedia untuk Windows 10/11 pada dua arsitektur, x64 dan ARM64. Versi rilis dis
 
 Ruang kerja disusun sebagai tiga panel mengambang di atas kanvas gelap, bukan satu jendela bertumpuk dialog:
 
-- **Sidebar** — kotak pencarian menu, daftar bagian (Hosts, SFTP, Database, Port Forwarding, Snippets, Known Hosts, Logs, Tentang, dan akun), serta status di bagian bawah.
+- **Sidebar** — kotak pencarian menu, daftar bagian (Projects, Overview, Deploy, Live Logs, Env, Monitoring, Hosts, SFTP, Database, Port Forwarding, Snippets, Known Hosts, Logs, Tentang, dan akun), serta status di bagian bawah.
 - **Panel utama** — isi bagian yang sedang dibuka, dengan breadcrumb dan judul di kepala halaman.
 - **Inspector** — panel kanan untuk detail konteks dari apa yang sedang dipilih.
 
@@ -17,7 +17,7 @@ Menu bisa berpindah tanpa memuat ulang jendela, jadi sesi terminal yang sedang b
 ## Isi aplikasi
 
 **Sesi server**
-Keyboard tersambung langsung ke shell server lewat ConPTY. Beberapa host bisa dibuka bersamaan, masing-masing di tabnya sendiri, dan daftar host bisa disusun per grup, diberi warna, atau disaring dengan pencarian. Autentikasi menerima password, berkas private key, maupun agen SSH. Untuk jaringan berlapis tersedia jump host, proxy SOCKS5/HTTP, penerusan agen, variabel lingkungan, dan perintah pembuka yang dijalankan otomatis. Tab terminal lokal (PowerShell, CMD, WSL) berdampingan dengan tab SSH.
+Keyboard tersambung langsung ke shell server lewat ConPTY. Beberapa host bisa dibuka bersamaan, masing-masing di tabnya sendiri, dan daftar host bisa disusun per grup, diberi warna, atau disaring dengan pencarian. Autentikasi menerima password, berkas private key, maupun agen SSH. Untuk jaringan berlapis tersedia jump host, proxy SOCKS5/HTTP, penerusan agen, variabel lingkungan, dan perintah pembuka yang dijalankan otomatis. Tab terminal lokal (PowerShell, CMD, WSL) berdampingan dengan tab SSH. Bila koneksi gagal, pesannya ditulis dalam bahasa Indonesia beserta hal yang perlu diperiksa — port, firewall, VPN, atau nama host.
 
 **Berkas**
 Halaman SFTP menampilkan dua sisi: penyimpanan komputer dan isi direktori server. Unggah dan unduh berjalan dengan bilah kemajuan, taksiran kecepatan, serta tombol pembatalan. Membuat folder, mengganti nama, menghapus, dan mengatur izin file juga dilakukan dari sini.
@@ -26,10 +26,10 @@ Halaman SFTP menampilkan dua sisi: penyimpanan komputer dan isi direktori server
 Delapan jenis mesin bisa dibuka: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Redis, MongoDB, dan ClickHouse. Tiap koneksi boleh langsung, memakai TLS, atau menumpang terowongan SSH. Di dalamnya ada penjelajahan isi tabel dengan halaman, tampilan struktur, jendela SQL beriwayat, penyaringan kolom bergaya phpMyAdmin (`=`, `LIKE`, `IN`, `BETWEEN`, `IS NULL`, dan sejenisnya), pencarian di semua kolom sekaligus, serta ekspor CSV.
 
 **Project, deploy, dan log**
-Satu project mengumpulkan server untuk satu aplikasi dan bisa diaktifkan untuk mempersempit daftar host, SFTP, dan tunnel. Deploy satu klik mengunggah folder lokal ke `releases/<waktu>`, memindahkan symlink `current`, menjalankan restart serta health check, dan mengembalikan rilis sebelumnya bila gagal. Halaman Live Logs mengikuti keluaran service di server (`journalctl`, `docker logs`, atau `tail -F`) sesuai perintah yang disimpan di project. Halaman Overview merangkum project aktif dalam satu tempat — server beserta tombol sambung, tunnel dengan sakelarnya, status deploy, dan Live Log — sehingga pekerjaan sehari-hari tidak perlu berpindah-pindah menu. Halaman Env mengedit file `.env` project di server lewat SFTP: nilai sensitif disamarkan, baris komentar dipertahankan, dan isi lama otomatis dibackup ke `.env.bak` sebelum disimpan. Sebelum deploy, halaman Deploy dan Overview menampilkan branch serta commit terakhir folder lokal dan memperingatkan bila masih ada berkas yang belum di-commit.
+Satu project mengumpulkan server untuk satu aplikasi dan bisa diaktifkan untuk mempersempit daftar host, SFTP, dan tunnel. Deploy satu klik mengunggah folder lokal ke `releases/<waktu>`, memindahkan symlink `current`, menjalankan restart serta health check, dan mengembalikan rilis sebelumnya bila gagal. Halaman Live Logs mengikuti keluaran service di server (`journalctl`, `docker logs`, atau `tail -F`) sesuai perintah yang disimpan di project. Kode warna ANSI dari server ikut tampil, baris bisa disaring per tingkat (Semua, ERROR, WARN) atau lewat pencarian, dan isi buffer bisa diekspor ke berkas. Tombol **Ke akhir** mengembalikan tampilan ke baris terbaru bila Anda sempat menggulir ke atas. Halaman Overview merangkum project aktif dalam satu tempat — server beserta tombol sambung, tunnel dengan sakelarnya, status deploy, dan Live Log — sehingga pekerjaan sehari-hari tidak perlu berpindah-pindah menu. Halaman Env mengedit file `.env` project di server lewat SFTP: nilai sensitif disamarkan, baris komentar dipertahankan, dan isi lama otomatis dibackup ke `.env.bak` sebelum disimpan. Sebelum deploy, halaman Deploy dan Overview menampilkan branch serta commit terakhir folder lokal dan memperingatkan bila masih ada berkas yang belum di-commit.
 
 **Perkakas pendukung**
-Kunci SSH Ed25519 dapat dibuat di dalam aplikasi atau diimpor dari `~/.ssh` (Ed25519, RSA, ECDSA, termasuk yang berpassphrase). Port forwarding tersedia dalam tiga bentuk — local, remote, dan SOCKS dinamis — dan dihidupkan cukup dengan sakelar. Ada juga panel info server (OS, kernel, CPU, waktu aktif, ditambah grafik CPU, RAM, jaringan, dan disk yang bergerak langsung), daftar fingerprint host yang dikenal, catatan sesi, dan tema terminal bergantian.
+Kunci SSH Ed25519 dapat dibuat di dalam aplikasi atau diimpor dari `~/.ssh` (Ed25519, RSA, ECDSA, termasuk yang berpassphrase). Port forwarding tersedia dalam tiga bentuk — local, remote, dan SOCKS dinamis — dan dihidupkan cukup dengan sakelar. Halaman Monitoring menampilkan semua server project aktif sekaligus — satu kartu per host, sampel tiap 3 detik — berisi OS, kernel, CPU, RAM, disk, jaringan, dan waktu aktif. Ada juga daftar fingerprint host yang dikenal, catatan sesi, dan tema terminal bergantian.
 
 ## Soal kerahasiaan
 
