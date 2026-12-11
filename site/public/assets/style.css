@@ -285,6 +285,7 @@ h1 {
 /* Mock window */
 .mock {
   margin: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: linear-gradient(180deg, #0d1626, #0a1220);
@@ -356,11 +357,13 @@ h1 {
 
 .mock-body {
   display: grid;
-  grid-template-columns: 1fr 112px;
+  grid-template-columns: minmax(0, 1fr) 112px;
   min-height: 236px;
 }
 
 .term {
+  min-width: 0;
+  overflow-x: auto;
   padding: 14px 16px;
   font-family: var(--mono);
   font-size: 11.8px;
@@ -371,6 +374,15 @@ h1 {
 .term p {
   margin: 0;
   white-space: nowrap;
+}
+
+.term::-webkit-scrollbar {
+  height: 6px;
+}
+
+.term::-webkit-scrollbar-thumb {
+  background: var(--line-hover);
+  border-radius: 3px;
 }
 
 .prompt {
@@ -732,7 +744,7 @@ h2 {
   }
 
   .term {
-    font-size: 10.6px;
+    font-size: 10.2px;
   }
 
   .panel {
