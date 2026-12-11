@@ -106,7 +106,7 @@ internal static class Errors
         CoreException.KeyMismatch => "Vault di Google Drive memakai master password lain",
         CoreException.InvalidKey k => $"SSH key tidak valid: {k.msg}",
         CoreException.Corrupt c => $"File vault rusak: {c.msg}",
-        CoreException.Ssh s => $"Koneksi SSH gagal: {s.msg}",
+        CoreException.Ssh s => $"Koneksi SSH gagal: {SshText(s.msg)}",
         CoreException.Proxy px => $"Proxy: {px.msg}",
         CoreException.AuthFailed => "Login ditolak server — periksa username, password, atau key",
         CoreException.HostKeyChanged => "Kunci server berubah! Bisa jadi server diganti atau ada serangan man-in-the-middle. Hapus host ini di Known Hosts jika memang server berganti.",
@@ -117,6 +117,28 @@ internal static class Errors
         CoreException.Io io => $"Gagal membaca/menulis file: {io.msg}",
         _ => e.Message
     };
+
+    /// <summary>
+    /// Pesan jaringan dari russh dan sistem operasi masih bahasa Inggris dan tidak
+    /// menyebut langkah berikutnya. Ubah ke kalimat Indonesia yang memberi tahu apa
+    /// yang harus diperiksa; pesan lain diteruskan apa adanya.
+    /// </summary>
+    private static string SshText(string msg)
+    {
+        var m = msg.ToLowerInvariant();
+        // Nomor os error Windows ikut dicocokkan: teksnya panjang dan bahasa Inggris.
+        if (m.Contains("timeout") || m.Contains("timed out") || m.Contains("batas waktu") || m.Contains("10060"))
+            return "server tidak menjawab dalam batas waktu — periksa alamat dan port host ini, firewall, atau VPN, lalu coba lagi";
+        if (m.Contains("refused") || m.Contains("10061"))
+            return "server menolak koneksi di port itu — periksa port SSH host ini (biasanya 22) dan pastikan sshd berjalan";
+        if (m.Contains("no route to host") || m.Contains("unreachable"))
+            return "alamat host tidak bisa dijangkau dari jaringan ini — periksa jaringan, VPN, atau proxy";
+        if (m.Contains("name or service not known") || m.Contains("no such host") || m.Contains("lookup address") || m.Contains("11001"))
+            return "nama host tidak bisa dicari — periksa ejaan hostname atau server DNS";
+        if (m.Contains("connection reset") || m.Contains("connection closed") || m.Contains("connection abort"))
+            return "server menutup koneksi — coba lagi; bila berulang, periksa log sshd di server";
+        return msg;
+    }
 }
 
 /// <summary>Riwayat perintah per host — hanya di perangkat ini, tidak ikut sync.</summary>
