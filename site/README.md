@@ -1,22 +1,28 @@
 # Halaman promosi Zevn Shell
 
-Situs statis untuk `https://shell.zevn.web.id`. Tidak perlu build: berkas di
-`public/` dikirim apa adanya.
+Situs statis `https://shell.zevn.web.id` disimpan di folder `shell-zevn/` di
+akar repo. Tidak perlu build: berkas di sana dikirim apa adanya.
 
-## Deploy
+Lihat `shell-zevn/README.md` untuk langkah deploy dan setelan DNS.
 
-Produksi berjalan di Vercel, proyek `zevn-shell` (akun `wawazer`).
+## Isi folder ini
 
-```
-cd site/public
-vercel deploy --prod --yes
-```
+Folder ini hanya berisi README ini. Berkas situs lama sudah pindah ke
+`shell-zevn/`:
 
-Alamat Vercel: `https://zevn-shell.vercel.app`.
+- `public/` dihapus supaya tidak ada dua salinan situs.
+- `deploy.json` dan `sites-worker.js` dihapus karena keduanya hanya menunjuk ke
+  `./public` yang sudah tidak ada.
 
-Situs Freebuff Sites (`Zevn Shell`, id `3f6b2e58-7c41-4a93-9d0b-5b1e2c4d7a10`)
-masih ada, tetapi bukan alamat utama lagi. `deploy.json` dan `sites-worker.js`
-hanya dipakai untuk situs itu.
+## Situs Freebuff lama
+
+`https://zevn-shell-6hgb1m.freebuff.site/` masih hidup (balas 200) dan memakai
+isi terakhir yang di-deploy. Alamat ini bukan alamat utama lagi.
+
+Berkas deploynya sudah dihapus, jadi situs itu tidak bisa di-deploy ulang dari
+folder ini. Bila nanti ingin mematikannya, hapus situs `Zevn Shell` dari
+dashboard Freebuff. Bila ingin men-deploy ulang situs itu, kembalikan dulu
+`public/` atau ubah `assetsDirectory` di `deploy.json` ke folder yang ada.
 
 ## Domain
 
@@ -25,8 +31,8 @@ record DNS harus CNAME `shell` ke `a0486f2e684158b4.vercel-dns-017.com` dengan
 proxy **DNS only** (awan abu-abu). Redirect Rule lama ke alamat freebuff harus
 dimatikan.
 
-## Isi
+## Isi situs
 
-Tombol unduh menunjuk ke aset rilis GitHub `Release`
-(`Zevn-Shell-0.1.2-Windows-x64-Setup.exe` dan `...-arm64-...`). Bila versi
-naik, perbarui tautan dan teks versi di `public/index.html`, lalu deploy ulang.
+Tombol unduh menunjuk ke aset rilis GitHub 0.1.3 untuk x64 dan tag `Release`
+untuk ARM64. Bila versi naik, perbarui tautan dan teks versi di
+`shell-zevn/index.html`, lalu deploy ulang.
